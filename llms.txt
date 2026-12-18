@@ -1,0 +1,28 @@
+# Shokz Loop110 Ubuntu Fix
+
+> A one-time setup tool for the Shokz Loop110 USB-A adapter (USB ID `3511:2b0a`) on Ubuntu and Pop!_OS 24.04 desktops running PipeWire and WirePlumber.
+
+Confirm the adapter with `lsusb -d 3511:2b0a`. The ID `3511:2b1e` in the driver configuration supplies a microphone workaround. Direct Bluetooth connections and physical `3511:2b1e` adapters are outside the scope of this tool.
+
+Run `./setup --dry-run` and `./setup install` as the desktop user with the dongle unplugged. Reboot if prompted. Connect one matching dongle and wait for it to appear in Sound.
+
+Pause playback and remove the headset before running `./setup configure`. It selects the Loop110 as the default output at 100% and the default microphone at 75%, muted.
+
+`./setup check` compares the current settings with that preset. Verify the wireless link separately by listening to both channels and testing the microphone. `./setup rollback` can restore a previously unmuted microphone.
+
+## Setup and support
+
+- [Installation, call verification, troubleshooting and rollback](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/README.md)
+- [Reporting security issues and protecting private logs](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/SECURITY.md)
+
+## Implementation
+
+- [Command entry point](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/setup)
+- [Device discovery, audio profiles, mixer settings and rollback](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/loop110.py)
+- [udev rule for filtering spurious power-key events](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/69-shokz-loop110.rules)
+- [USB audio driver quirk alias for microphone capture](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/shokz-loop110.conf)
+
+## Development
+
+- [Local checks and test commands](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/Makefile)
+- [Isolated installation, conflict and rollback tests](https://raw.githubusercontent.com/bepcyc/shokz-loop110-ubuntu-fix/main/tests/test_loop110.py)
