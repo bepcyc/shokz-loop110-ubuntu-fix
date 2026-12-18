@@ -1,0 +1,7 @@
+# The Loop110 uses a Consumer Power usage for vendor reports. Keep USB HID
+# attached, but do not expose its reports as desktop keys or power buttons.
+# Run after 60-input-id and before 70-power-switch. Removing a tag later
+# leaves it in the device's historical tag set on systemd 255.
+ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="3511", ATTRS{idProduct}=="2b0a", \
+  ENV{ID_INPUT_KEY}="", ENV{ID_INPUT_KEYBOARD}="", ENV{ID_INPUT_SWITCH}="", \
+  ENV{ID_INPUT}="", ENV{LIBINPUT_IGNORE_DEVICE}="1"

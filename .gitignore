@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.log
+*.state
+*.tmp
+.env
+.venv/
+.coverage
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
+.test-*/
